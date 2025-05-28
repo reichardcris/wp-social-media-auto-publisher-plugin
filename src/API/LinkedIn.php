@@ -102,7 +102,7 @@ class LinkedIn extends AbstractAPI
 
     $author_urn = $this->{"get".ucfirst("{$this->URN}InformationRequest")}();
 
-    if ($author_urn && in_array($this->postype, $this->POST_TYPES)) {
+    if ($author_urn) {
       $this->ucgcPosts($author_urn);
     }
 

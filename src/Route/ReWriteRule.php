@@ -7,7 +7,7 @@ use RedskySocialPublisher\API\LinkedIn;
 class ReWriteRule {
 
     public function __construct() {
-        add_action('init', [$this, 'addRewriteRule']);
+        $this->addRewriteRule();
         add_filter('query_vars', [$this, 'addQueryVar']);
         add_action('template_redirect', [$this, 'handleCallbackRedirect']);
     }

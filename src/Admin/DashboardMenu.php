@@ -146,6 +146,7 @@ class DashboardMenu
           <h2>Settings</h2>
           
 
+
           <form method="post" action="">
               <?php
 

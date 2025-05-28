@@ -4,10 +4,6 @@ namespace RedskySocialPublisher\API;
 
 abstract class AbstractAPI {
 
-  protected $POST_TYPES = [
-    'headline-news',
-  ];
-
   protected $ID;
   protected $title;
   protected $post_excerpt;
