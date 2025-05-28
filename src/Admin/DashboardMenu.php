@@ -4,47 +4,47 @@ namespace RedskySocialPublisher\Admin;
 
 class DashboardMenu
 {
-  const PARENT_SLUG = 'redsky-social-media-publisher';
+  private $PARENT_SLUG = 'redsky-social-media-publisher';
 
-  public static function init() {
-    self::parentMenu();
-    self::subMenu();
+  public function init() {
+    $this->parentMenu();
+    $this->subMenu();
   }
 
-  private static function parentMenu() {
+  private function parentMenu() {
     add_menu_page(
         'Redsky Social Media Publisher',
         'Redsky Social Media Publisher',
         'manage_options',
-        self::PARENT_SLUG,
-        [self::class, 'parentTemplate'],
+        $this->PARENT_SLUG,
+        [$this, 'parentTemplate'],
         'dashicons-twitter',
         20
     );
   }
 
-  private static function subMenu() {
+  private function subMenu() {
     $hook_suffix = add_submenu_page(
-      self::PARENT_SLUG,
+      $this->PARENT_SLUG,
       'Settings',
       'Settings',
       'manage_options',
       'settings-page',
-      [self::class, 'settingsTemplate']
+      [$this, 'settingsTemplate']
     );
 
     add_submenu_page(
-      self::PARENT_SLUG,
+      $this->PARENT_SLUG,
       'Logs',
       'Logs',
       'manage_options',
       'logger-page',
-      [self::class, 'loggerTemplate']
+      [$this, 'loggerTemplate']
     );
-    self::loadAcfHeader($hook_suffix);
+    $this->loadAcfHeader($hook_suffix);
   }
 
-  public static function loggerTemplate() {
+  public function loggerTemplate() {
     ?>
       <div class="wrap">
           <h1>Redsky Social Media Publisher</h1>
@@ -94,7 +94,7 @@ class DashboardMenu
       <?php
   }
 
-  private static function loadAcfHeader($suffix) {
+  private function loadAcfHeader($suffix) {
     add_action('load-'.$suffix, function () {
         if (function_exists('acf_form_head')) acf_form_head();
 
@@ -112,11 +112,11 @@ class DashboardMenu
 
   }
 
-  public static function parentTemplate()  {
+  public function parentTemplate()  {
     ?>
       <div class="wrap">
         <h1>Redsky Social Media Publisher</h1>
-        <h2>Welcome to Auto Social Publisher Wordpress Plugin!</h2>
+        <h2>Welcome to Social Media Automation Publisher for Wordpress Plugin!</h2>
         <p>
           Seamlessly connect your WordPress site to LinkedIn and Twitter and automate your content sharing. With just a few clicks, 
           your new posts will instantly reach your audience across social media—no copy-pasting or switching tabs required.
@@ -135,7 +135,7 @@ class DashboardMenu
   }
 
 
-  public static function settingsTemplate()  {
+  public function settingsTemplate()  {
     ?>
       <div class="wrap">
           <h1>Redsky Social Media Publisher</h1>
