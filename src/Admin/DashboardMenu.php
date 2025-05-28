@@ -2,6 +2,8 @@
 
 namespace RedskySocialPublisher\Admin;
 
+use RedskySocialPublisher\API\LinkedIn;
+
 class DashboardMenu
 {
   private $PARENT_SLUG = 'redsky-social-media-publisher';
@@ -99,13 +101,14 @@ class DashboardMenu
         if (function_exists('acf_form_head')) acf_form_head();
 
         wp_enqueue_script(
-          'wp-content-ai-generator-hooked-scripts',
-          plugin_dir_url(__FILE__).'JS/handle-ajax-hook.js',
+          'redsky-social-media-publisher-hooked-scripts',
+          plugin_dir_url(__FILE__).'../JS/linkedin_auth.js',
         );
 
 
         echo '<script type="text/javascript">
            var ajaxurl = "' . admin_url('admin-ajax.php') . '";
+           var LINKED_IN_CALLBACK = "'.LinkedIn::getCallBackURL().'";
          </script>';
          
     });
