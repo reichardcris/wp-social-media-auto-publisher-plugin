@@ -3,8 +3,6 @@
 namespace RedskySocialPublisher\Fields;
 
 use RedskySocialPublisher\Fields\RdsCustomFields;
-use RedskySocialPublisher\Fields\LinkedInFields;
-use RedskySocialPublisher\Fields\TwitterFields;
 
 class AcfBuilder {
 
