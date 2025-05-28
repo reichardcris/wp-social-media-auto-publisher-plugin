@@ -2,8 +2,8 @@
 
 namespace RedskySocialPublisher\API;
 
-use App\APIs\AbstractAPI;
-use App\Postypes\SocialPublisherLogger;
+use RedskySocialPublisher\API\AbstractAPI;
+use RedskySocialPublisher\Postypes\SocialPublisherLogger;
 
 class LinkedIn extends AbstractAPI
 {
