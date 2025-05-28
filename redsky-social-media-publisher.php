@@ -40,4 +40,3 @@ if (file_exists(__DIR__ . '/vendor/autoload.php')) {
 use RedskySocialPublisher\RedskySocialPublisher;
 
 add_action('plugins_loaded', [RedskySocialPublisher::class, 'init']);
-

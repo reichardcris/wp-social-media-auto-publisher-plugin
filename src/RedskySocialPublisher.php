@@ -3,13 +3,14 @@
 namespace RedskySocialPublisher;
 
 use RedskySocialPublisher\Admin\DashboardMenu;
+use RedskySocialPublisher\Fields\AcfBuilder;
 
 class RedskySocialPublisher 
 {
   
   public static function init() {
-    // wp_die("welcome to RedskySocialPublisher");
     add_action('admin_menu', [DashboardMenu::class, 'init']);
+    add_action('acf/init', [AcfBuilder::class, 'register']);
   }
 
 }
