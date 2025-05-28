@@ -14,7 +14,7 @@ class DashboardMenu
   }
 
   private function parentMenu() {
-    add_menu_page(
+    $hook_suffix = add_menu_page(
         'Redsky Social Media Publisher',
         'Redsky Social Media Publisher',
         'manage_options',
@@ -23,10 +23,12 @@ class DashboardMenu
         'dashicons-twitter',
         20
     );
+
+    $this->loadAcfHeader($hook_suffix);
   }
 
   private function subMenu() {
-    $hook_suffix = add_submenu_page(
+    $sub_menu_suffix1 = add_submenu_page(
       $this->PARENT_SLUG,
       'Settings',
       'Settings',
@@ -35,7 +37,7 @@ class DashboardMenu
       [$this, 'settingsTemplate']
     );
 
-    add_submenu_page(
+    $sub_menu_suffix2 = add_submenu_page(
       $this->PARENT_SLUG,
       'Logs',
       'Logs',
@@ -43,18 +45,68 @@ class DashboardMenu
       'logger-page',
       [$this, 'loggerTemplate']
     );
-    $this->loadAcfHeader($hook_suffix);
+    $this->loadAcfHeader($sub_menu_suffix1);
+    $this->loadAcfHeader($sub_menu_suffix2);
   }
 
-  public function loggerTemplate() {
+  private function loadAcfHeader($suffix) {
+    add_action('load-'.$suffix, function () {
+        if (function_exists('acf_form_head')) acf_form_head();
+
+
+        wp_enqueue_style('rds-main-styles', plugin_dir_url(__FILE__) . '../Css/rds-style.css');
+
+        wp_enqueue_script(
+          'redsky-social-media-publisher-hooked-scripts',
+          plugin_dir_url(__FILE__).'../JS/linkedin_auth.js',
+        );
+
+
+        echo '<script type="text/javascript">
+           var ajaxurl = "' . admin_url('admin-ajax.php') . '";
+           var LINKED_IN_CALLBACK = "'.LinkedIn::getCallBackURL().'";
+         </script>';
+         
+    });
+
+  }
+
+  protected function rdsHeader() {
+
+    ?>
+
+      <div class="flex space-x-1 items-center py-4 px-5 rounded-sm bg-white shadow-md mb-10">
+          <img 
+            data-opt-id="1042733563" 
+            loading="lazy"
+            width="607" 
+            height="115" 
+            src="https://redskydigital.com/wp-content/uploads/2022/09/cropped-RedSky-Logo3.png" 
+            class="h-6 w-auto" 
+            alt="" 
+            decoding="async" 
+            srcset="https://redskydigital.com/wp-content/uploads/2022/09/cropped-RedSky-Logo3.png 607w, https://redskydigital.com/wp-content/uploads/2022/09/cropped-RedSky-Logo3.png 300w, https://redskydigital.com/wp-content/uploads/2022/09/cropped-RedSky-Logo3.png 600w" 
+            sizes="(max-width: 607px) 100vw, 607px" 
+            data-opt-lazy-loaded="false"
+          >
+          <span class="text-2xl">Social Media Publisher</span>
+        </div>
+
+    <?php
+    
+  }
+
+   public function loggerTemplate() {
     ?>
       <div class="wrap">
-          <h1>Redsky Social Media Publisher</h1>
+          <?php
+            $this->rdsHeader();
+          ?>
           
           <h2>Logs</h2>
           
           <p>See Published Tweets In Table Logs below...</p>
-          <table class="widefat fixed striped">
+          <table class="widefat striped">
               <thead>
                   <tr>
                       <th>ID</th>
@@ -96,29 +148,13 @@ class DashboardMenu
       <?php
   }
 
-  private function loadAcfHeader($suffix) {
-    add_action('load-'.$suffix, function () {
-        if (function_exists('acf_form_head')) acf_form_head();
-
-        wp_enqueue_script(
-          'redsky-social-media-publisher-hooked-scripts',
-          plugin_dir_url(__FILE__).'../JS/linkedin_auth.js',
-        );
-
-
-        echo '<script type="text/javascript">
-           var ajaxurl = "' . admin_url('admin-ajax.php') . '";
-           var LINKED_IN_CALLBACK = "'.LinkedIn::getCallBackURL().'";
-         </script>';
-         
-    });
-
-  }
-
   public function parentTemplate()  {
     ?>
       <div class="wrap">
-        <h1>Redsky Social Media Publisher</h1>
+        <?php
+            $this->rdsHeader();
+        ?>
+        <!-- <h1>Redsky Social Media Publisher</h1> -->
         <h2>Welcome to Social Media Automation Publisher for Wordpress Plugin!</h2>
         <p>
           Seamlessly connect your WordPress site to LinkedIn and Twitter and automate your content sharing. With just a few clicks, 
@@ -141,7 +177,9 @@ class DashboardMenu
   public function settingsTemplate()  {
     ?>
       <div class="wrap">
-          <h1>Redsky Social Media Publisher</h1>
+          <?php
+            $this->rdsHeader();
+          ?>
           
           <h2>Settings</h2>
           
