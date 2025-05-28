@@ -9,7 +9,7 @@ class RedskySocialPublisher
 {
   
   public static function init() {
-    add_action('admin_menu', [DashboardMenu::class, 'init']);
+    add_action('admin_menu', [new DashboardMenu(), 'init']);
     add_action('acf/init', [AcfBuilder::class, 'register']);
   }
 
