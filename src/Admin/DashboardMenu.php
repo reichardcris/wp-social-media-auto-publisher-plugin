@@ -24,7 +24,7 @@ class DashboardMenu
         20
     );
 
-    $this->loadAcfHeader($hook_suffix);
+    $this->loadScripts($hook_suffix);
   }
 
   private function subMenu() {
@@ -45,11 +45,11 @@ class DashboardMenu
       'logger-page',
       [$this, 'loggerTemplate']
     );
-    $this->loadAcfHeader($sub_menu_suffix1);
-    $this->loadAcfHeader($sub_menu_suffix2);
+    $this->loadScripts($sub_menu_suffix1);
+    $this->loadScripts($sub_menu_suffix2);
   }
 
-  private function loadAcfHeader($suffix) {
+  private function loadScripts($suffix) {
     add_action('load-'.$suffix, function () {
         if (function_exists('acf_form_head')) acf_form_head();
 
@@ -66,6 +66,10 @@ class DashboardMenu
            var ajaxurl = "' . admin_url('admin-ajax.php') . '";
            var LINKED_IN_CALLBACK = "'.LinkedIn::getCallBackURL().'";
          </script>';
+
+        add_filter('admin_footer_text', function () {
+          echo 'Powered by <a href="https://redskydigital.com/" target="_blank"><span class="!text-red-800">RED</span><span class="!text-gray-800">SKY</span> Visit our page</a>';
+        });
          
     });
 
