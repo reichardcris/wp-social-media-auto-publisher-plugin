@@ -9,7 +9,7 @@ class PostTransition
 {
   public static function publish($new_status, $old_status, $post) {
 
-    $selected_postypes = get_field('rds_custom_field_selected_post_type', 'options');
+    $selected_postypes = get_field('rds_custom_field_selected_post_type', 'options') ?? [];
 
     if (
         // Add a logic specify what type of post_type
