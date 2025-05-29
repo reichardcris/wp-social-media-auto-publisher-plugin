@@ -103,7 +103,7 @@ Copy
 Edit
 zip -r project.zip . -x "node_modules/*" "package.json" "composer.json"
 📝 Explanation:
-zip -r project.zip .: Recursively zips the current directory into project.zip.
+zip -r redsky-social-media-publisher.zip .: Recursively zips the current directory into project.zip.
 
 -x: Excludes the following from the archive:
 
