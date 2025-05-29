@@ -45,6 +45,7 @@ class DashboardMenu
       'logger-page',
       [$this, 'loggerTemplate']
     );
+
     $this->loadScripts($sub_menu_suffix1);
     $this->loadScripts($sub_menu_suffix2);
   }
