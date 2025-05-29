@@ -93,6 +93,28 @@ Make sure your social media accounts are authenticated through the plugin settin
 
 Check error logs at Tools > Site Health > Info > Auto Social Publisher Logs for more info.
 
+📦 Create a Clean Plugin Archive
+This plugin includes a lot of development dependencies (like node_modules and Composer's vendor), which should not be included when preparing the code for production, deployment, or sharing.
+
+Use the following command to create a ZIP archive of the project excluding unnecessary files:
+
+bash
+Copy
+Edit
+zip -r project.zip . -x "node_modules/*" "package.json" "composer.json"
+📝 Explanation:
+zip -r project.zip .: Recursively zips the current directory into project.zip.
+
+-x: Excludes the following from the archive:
+
+"node_modules/*" – heavy Node.js dependencies
+
+"package.json" – Node.js project metadata
+
+"composer.json" – PHP dependency file (for Composer)
+
+✅ Useful for preparing a clean version of your project for production or distribution.
+
 📄 License
 This plugin is open-sourced under the MIT License.
 
