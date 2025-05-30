@@ -11,11 +11,12 @@ class PostTransition
 
     $selected_postypes = get_field('rds_custom_field_selected_post_type', 'options') ?? [];
 
+  
     if (
         // Add a logic specify what type of post_type
-        in_array($post->post_type, $selected_postypes) &&
         $new_status === 'publish' &&
-        $old_status === 'publish' &&
+        (in_array($post->post_type, $selected_postypes) && 
+        ($old_status === 'publish' || $old_status === 'new')) &&
         $post->post_status === 'publish' &&
         get_post_status($post) === 'publish' &&
         $post->post_password === '') 
@@ -26,7 +27,7 @@ class PostTransition
 
         $twitter = new Twitter();
         $twitter->setPostAttribute($post);
-        $twitter->publishTweet();
+        $twitter->publishTweet();  
     }
   }
 }

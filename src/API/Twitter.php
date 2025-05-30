@@ -23,6 +23,9 @@ class Twitter extends AbstractAPI
   }
 
   public function publishTweet () {
+    if (!$this->IS_ENABLED) {
+      return;
+    }
     // Initialize Abraham twitteroath
     $twitter = new TwitterOAuth(
       get_field('rds_twitter_api_key', 'option'),
