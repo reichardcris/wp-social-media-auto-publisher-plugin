@@ -1,12 +1,12 @@
 <?php
 
-namespace RedskySocialPublisher\Admin;
+namespace WpSocialMediaAutoPublisher\Admin;
 
-use RedskySocialPublisher\API\LinkedIn;
+use WpSocialMediaAutoPublisher\API\LinkedIn;
 
 class DashboardMenu
 {
-  private $PARENT_SLUG = 'redsky-social-media-publisher';
+  private $PARENT_SLUG = 'wp-social-media-publisher';
 
   public function init() {
     $this->parentMenu();
@@ -15,8 +15,8 @@ class DashboardMenu
 
   private function parentMenu() {
     $hook_suffix = add_menu_page(
-        'Redsky Social Media Publisher',
-        'Redsky Social Media Publisher',
+        'WP Social Media Publisher',
+        'WP Social Media Publisher',
         'manage_options',
         $this->PARENT_SLUG,
         [$this, 'parentTemplate'],
@@ -33,7 +33,7 @@ class DashboardMenu
       'Settings',
       'Settings',
       'manage_options',
-      'settings-page',
+      $this->PARENT_SLUG.'-settings-page',
       [$this, 'settingsTemplate']
     );
 
@@ -58,7 +58,7 @@ class DashboardMenu
         wp_enqueue_style('rds-main-styles', plugin_dir_url(__FILE__) . '../Css/rds-style.css');
 
         wp_enqueue_script(
-          'redsky-social-media-publisher-hooked-scripts',
+          'wp-social-media-publisher-hooked-scripts',
           plugin_dir_url(__FILE__).'../JS/linkedin_auth.js',
         );
 
@@ -69,7 +69,7 @@ class DashboardMenu
          </script>';
 
         add_filter('admin_footer_text', function () {
-          echo 'Powered by <a href="https://redskydigital.com/" target="_blank"><span class="!text-red-800">RED</span><span class="!text-gray-800">SKY</span> Visit our page</a>';
+          echo 'Powered by <a href="https://github.com/reichardcris/" target="_blank"><span class="!text-red-800">Reichard</span><span class="!text-gray-800">Adem</span> Visit my page</a>';
         });
          
     });
@@ -86,11 +86,11 @@ class DashboardMenu
             loading="lazy"
             width="607" 
             height="115" 
-            src="https://redskydigital.com/wp-content/uploads/2022/09/cropped-RedSky-Logo3.png" 
+            src="https://avatars.githubusercontent.com/u/34186402?v=4" 
             class="h-6 w-auto" 
             alt="" 
             decoding="async" 
-            srcset="https://redskydigital.com/wp-content/uploads/2022/09/cropped-RedSky-Logo3.png 607w, https://redskydigital.com/wp-content/uploads/2022/09/cropped-RedSky-Logo3.png 300w, https://redskydigital.com/wp-content/uploads/2022/09/cropped-RedSky-Logo3.png 600w" 
+            srcset="https://avatars.githubusercontent.com/u/34186402?v=4 607w, https://avatars.githubusercontent.com/u/34186402?v=4 300w, https://avatars.githubusercontent.com/u/34186402?v=4 600w" 
             sizes="(max-width: 607px) 100vw, 607px" 
             data-opt-lazy-loaded="false"
           >
@@ -159,7 +159,7 @@ class DashboardMenu
         <?php
             $this->rdsHeader();
         ?>
-        <!-- <h1>Redsky Social Media Publisher</h1> -->
+        <!-- <h1>WP Social Media Publisher</h1> -->
         <h2>Welcome to Social Media Automation Publisher for Wordpress Plugin!</h2>
         <p>
           Seamlessly connect your WordPress site to LinkedIn and Twitter and automate your content sharing. With just a few clicks, 

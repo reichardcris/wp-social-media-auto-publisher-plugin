@@ -1,9 +1,9 @@
 {
-    "name": "redsky/redsky-social-media-publisher",
+    "name": "wp/wp-social-media-auto-publisher",
     "license": "GPL-2.0-or-later",
     "autoload": {
         "psr-4": {
-            "RedskySocialPublisher\\": "src/"
+            "WpSocialMediaAutoPublisher\\": "src/"
         }
     },
     "authors": [

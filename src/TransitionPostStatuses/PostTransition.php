@@ -1,9 +1,9 @@
 <?php
 
-namespace RedskySocialPublisher\TransitionPostStatuses;
+namespace WpSocialMediaAutoPublisher\TransitionPostStatuses;
 
-use RedskySocialPublisher\API\LinkedIn;
-use RedskySocialPublisher\API\Twitter;
+use WpSocialMediaAutoPublisher\API\LinkedIn;
+use WpSocialMediaAutoPublisher\API\Twitter;
 
 class PostTransition
 {

@@ -1,8 +1,8 @@
 <?php
 
-namespace RedskySocialPublisher\Route;
+namespace WpSocialMediaAutoPublisher\Route;
 
-use RedskySocialPublisher\API\LinkedIn;
+use WpSocialMediaAutoPublisher\API\LinkedIn;
 
 class ReWriteRule {
 

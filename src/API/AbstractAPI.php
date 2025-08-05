@@ -1,6 +1,6 @@
 <?php
 
-namespace RedskySocialPublisher\API;
+namespace WpSocialMediaAutoPublisher\API;
 
 abstract class AbstractAPI {
 

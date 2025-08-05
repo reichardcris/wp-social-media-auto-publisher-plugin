@@ -1,8 +1,8 @@
 <?php
 
-namespace RedskySocialPublisher\Fields;
+namespace WpSocialMediaAutoPublisher\Fields;
 
-use RedskySocialPublisher\Fields\RdsCustomFields;
+use WpSocialMediaAutoPublisher\Fields\RdsCustomFields;
 
 class AcfBuilder {
 

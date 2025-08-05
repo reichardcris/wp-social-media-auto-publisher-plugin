@@ -1,6 +1,6 @@
 <?php
 
-namespace RedskySocialPublisher\Fields;
+namespace WpSocialMediaAutoPublisher\Fields;
 
 use StoutLogic\AcfBuilder\FieldsBuilder;
 

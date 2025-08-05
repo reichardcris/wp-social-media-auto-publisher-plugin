@@ -1,5 +1,5 @@
 {
-  "name": "redsky-social-media-publisher",
+  "name": "wp-social-media-auto-publisher",
   "version": "1.0.0",
   "description": "🔄 Auto Social Publisher for WordPress Auto Social Publisher is a WordPress plugin that automatically publishes your posts to LinkedIn and Twitter as soon as they are published on your website. Choose which post types to publish, craft a default message template, and manage your social media presence seamlessly.",
   "main": "index.js",

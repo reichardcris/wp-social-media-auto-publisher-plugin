@@ -1,6 +1,6 @@
 <?php
 
-namespace RedskySocialPublisher\Postypes;
+namespace WpSocialMediaAutoPublisher\Postypes;
 
 class SocialPublisherLogger
 {

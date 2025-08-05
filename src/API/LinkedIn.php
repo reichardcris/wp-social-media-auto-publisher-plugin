@@ -1,9 +1,9 @@
 <?php
 
-namespace RedskySocialPublisher\API;
+namespace WpSocialMediaAutoPublisher\API;
 
-use RedskySocialPublisher\API\AbstractAPI;
-use RedskySocialPublisher\Postypes\SocialPublisherLogger;
+use WpSocialMediaAutoPublisher\API\AbstractAPI;
+use WpSocialMediaAutoPublisher\Postypes\SocialPublisherLogger;
 
 class LinkedIn extends AbstractAPI
 {

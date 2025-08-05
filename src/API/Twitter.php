@@ -1,10 +1,10 @@
 <?php
 
-namespace RedskySocialPublisher\API;
+namespace WpSocialMediaAutoPublisher\API;
 
 use Abraham\TwitterOAuth\TwitterOAuth;
-use RedskySocialPublisher\Postypes\SocialPublisherLogger;
-use RedskySocialPublisher\API\AbstractAPI;
+use WpSocialMediaAutoPublisher\Postypes\SocialPublisherLogger;
+use WpSocialMediaAutoPublisher\API\AbstractAPI;
 
 class Twitter extends AbstractAPI
 {
